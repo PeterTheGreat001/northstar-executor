@@ -1,0 +1,30 @@
+{
+  "name": "northstar-executor",
+  "version": "0.1.0-alpha.3",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node dist/local.mjs",
+    "dev": "npm run build && npm start",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "example": "node examples/schedule.mjs",
+    "verify": "npm run build && npm test && npm run example",
+    "format": "prettier --write src server scripts test examples",
+    "reset-password": "node server/reset.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "lucide-react": "1.31.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0",
+    "prettier": "3.6.2"
+  }
+}

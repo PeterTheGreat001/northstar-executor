@@ -1,0 +1,211 @@
+/* Apple Weather-inspired compact spatial weather widget */
+.world-card .weather-strip.weather-scene,
+.weather-expanded .weather-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  overflow: hidden;
+  contain: paint;
+  min-height: 192px;
+  margin-top: 8px;
+  padding: 15px 16px 14px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(165deg, #163d6b 0%, #3a6c96 100%);
+  color: #f6f9ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 32px -18px rgba(0, 0, 0, 0.65);
+}
+
+.weather-scene[data-night="true"] {
+  background: linear-gradient(165deg, #071022 0%, #172a44 100%);
+}
+
+.weather-scene[data-weather="clear"] {
+  background:
+    radial-gradient(
+      ellipse at 18% 10%,
+      rgba(244, 222, 180, 0.36),
+      transparent 56%
+    ),
+    linear-gradient(165deg, #134682 0%, #5c93ba 100%);
+}
+
+.weather-scene[data-weather="clear"][data-night="true"] {
+  background:
+    radial-gradient(
+      ellipse at 20% 12%,
+      rgba(97, 125, 169, 0.28),
+      transparent 56%
+    ),
+    linear-gradient(165deg, #050d21 0%, #183247 100%);
+}
+
+.weather-atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.weather-precipitation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.weather-scene-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.weather-scene-head > span {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.weather-scene-head small {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 10px;
+  font-weight: 450;
+  opacity: 0.72;
+}
+
+.weather-scene-controls {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 5px;
+}
+
+.world-card .weather-scene button.weather-expand,
+.world-card .weather-scene .weather-refresh,
+.world-card .weather-scene .weather-motion,
+.weather-expanded .weather-scene-controls button {
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  min-width: 30px;
+  width: 30px;
+  min-height: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(8, 18, 34, 0.22);
+  color: #eef5ff;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.weather-scene-controls button:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.weather-scene-reading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 14px;
+  min-width: 0;
+  text-shadow: 0 2px 12px rgba(5, 14, 28, 0.35);
+}
+
+.weather-scene-reading > b {
+  font-size: clamp(44px, 4.2vw, 56px);
+  font-weight: 260 !important;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-scene-reading > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 3px;
+  min-width: 0;
+}
+
+.weather-scene-reading span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 560;
+}
+
+.weather-scene-reading small {
+  font-size: 11px;
+  color: rgba(232, 241, 252, 0.8);
+}
+
+.weather-scene-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.weather-scene-footer > div {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 6px 7px;
+  background: rgba(12, 26, 44, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.weather-scene-footer small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  white-space: nowrap;
+  color: rgba(226, 238, 250, 0.82);
+}
+
+.weather-scene-footer strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+@media (pointer: coarse) {
+  .world-card .weather-scene-controls button {
+    min-width: 34px !important;
+    width: 34px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+  }
+}

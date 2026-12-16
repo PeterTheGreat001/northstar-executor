@@ -1,0 +1,337 @@
+@font-face {
+  font-family: NSE Rounded;
+  src: url("./Nunito.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: NSE Condensed;
+  src: url("./BarlowCondensed-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.standby-panel,
+.standby-full {
+  --clock-a: #0a84ff;
+  --clock-b: #64d2ff;
+  --clock-digit: #eef4ff;
+  --clock-meta: rgba(235, 240, 250, 0.62);
+  color: var(--clock-meta);
+  container-type: inline-size;
+}
+
+.standby-panel[data-night="true"],
+.standby-full[data-night="true"] {
+  --clock-a: #d9382c;
+  --clock-b: #ff7b66;
+  --clock-digit: #ff8a78;
+  --clock-meta: rgba(255, 168, 156, 0.72);
+}
+
+.world-card .watch-body .standby-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      120% 95% at 50% 0%,
+      rgba(10, 132, 255, 0.1),
+      transparent 68%
+    ),
+    rgba(8, 10, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.world-card .watch-body .standby-panel[data-night="true"] {
+  background:
+    radial-gradient(
+      120% 95% at 50% 0%,
+      rgba(217, 56, 44, 0.14),
+      transparent 68%
+    ),
+    rgba(10, 7, 9, 0.72);
+  border-color: rgba(255, 120, 104, 0.14);
+}
+
+.standby-head,
+.standby-full-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.standby-head .clock-offset {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--clock-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.world-card .standby-mode,
+.standby-full .standby-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+  color: var(--clock-meta);
+  font-size: 11px;
+  font-weight: 560;
+  border-radius: 999px;
+}
+
+.world-card .standby-mode:hover,
+.standby-full .standby-mode:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f5f7fc;
+}
+
+.world-card .standby-open {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 112px;
+  margin: 4px 0 2px;
+  padding: 6px 0;
+  background: transparent !important;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: none;
+  cursor: zoom-in;
+  isolation: isolate;
+}
+
+.standby-open::before {
+  content: none;
+}
+
+.standby-enlarge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  opacity: 0.36;
+  transition: opacity 160ms ease;
+}
+
+.world-card .standby-open:hover .standby-enlarge {
+  opacity: 0.82;
+}
+
+.watch-body .standby-time,
+.standby-full .standby-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+  font:
+    850 clamp(48px, 24cqi, 82px) / 1 "NSE Rounded",
+    ui-rounded,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--clock-digit);
+}
+
+.standby-pair {
+  display: flex;
+  align-items: center;
+}
+
+.standby-time .standby-digits {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  font: inherit;
+}
+
+.standby-digit-slot {
+  display: block;
+  position: relative;
+  width: 0.64em;
+  flex: 0 0 0.64em;
+  color: var(--clock-a);
+  transform: rotate(-2.5deg);
+  mix-blend-mode: screen;
+}
+
+.standby-digit-slot + .standby-digit-slot {
+  margin-left: -0.12em;
+  color: var(--clock-b);
+  transform: rotate(2.5deg);
+}
+
+.standby-glyph-clip {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 1.14em;
+  width: 100%;
+  isolation: isolate;
+}
+
+.standby-digit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 1.14;
+  text-align: center;
+  background: none !important;
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+  filter: none;
+  font: inherit;
+}
+
+.standby-digit::after {
+  content: none;
+}
+
+.digit-out {
+  position: absolute;
+  inset: 0;
+  animation: digit-leave 640ms cubic-bezier(0.22, 0.75, 0.2, 1) both;
+}
+
+.digit-in {
+  animation: digit-enter 640ms cubic-bezier(0.22, 0.75, 0.2, 1) both;
+}
+
+.standby-colon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 0.46em;
+  width: 0.18em;
+  margin: 0 0.03em;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.standby-colon em {
+  width: 0.115em;
+  height: 0.115em;
+  background: currentColor;
+  border-radius: 50%;
+  display: block;
+}
+
+.standby-panel[data-style="digital"] .standby-time,
+.standby-full[data-style="digital"] .standby-time {
+  font-family: "NSE Condensed", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+[data-style="digital"] .standby-digit-slot {
+  color: var(--clock-digit);
+  mix-blend-mode: normal;
+  transform: none;
+  width: 0.48em;
+  flex-basis: 0.48em;
+}
+
+[data-style="digital"] .standby-digit-slot + .standby-digit-slot {
+  margin-left: 0;
+}
+
+[data-style="digital"] .standby-glyph-clip {
+  width: 100%;
+  margin: 0;
+}
+
+.watch-body .standby-time.is-analog {
+  font-size: inherit;
+  width: 100%;
+}
+
+.standby-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 2px 2px 10px;
+}
+
+.watch-body .standby-panel .clock-date {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--clock-meta);
+}
+
+.standby-seconds {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--clock-digit);
+  white-space: nowrap;
+}
+
+.standby-seconds small {
+  font-size: 9.5px;
+  opacity: 0.65;
+}
+
+.standby-segmented {
+  width: 100%;
+}
+
+.standby-open:focus-visible,
+.standby-mode:focus-visible {
+  outline: 2px solid #64d2ff;
+  outline-offset: 2px;
+}
+
+@keyframes digit-enter {
+  from {
+    transform: translateY(103%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes digit-leave {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-103%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digit-out {
+    display: none;
+  }
+  .digit-in {
+    animation: none !important;
+  }
+}
